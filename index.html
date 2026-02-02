@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Haki's Private Message 🔒</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;800&family=Quicksand:wght@700&display=swap" rel="stylesheet">
+    <style>
+        body { margin: 0; padding: 0; background-color: #0d0d0d; font-family: 'Plus Jakarta Sans', sans-serif; display: flex; justify-content: center; align-items: center; min-height: 100vh; overflow: hidden; color: #fff; }
+        .container { width: 85%; max-width: 380px; text-align: center; }
+        .step { display: none; }
+        .active { display: block; animation: fadeIn 0.5s ease; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        
+        .pin-input { background: #1a1a1a; border: 1px solid #333; color: #ff8fa3; font-size: 1.5rem; width: 80%; text-align: center; border-radius: 15px; padding: 15px; outline: none; margin: 20px 0; font-family: 'Quicksand', sans-serif; }
+        h1 { font-weight: 800; font-size: 1.6rem; color: #ff8fa3; }
+        p { color: #adadad; line-height: 1.6; }
+        
+        .btn-main { background: #fff; color: #000; border: none; padding: 15px 30px; border-radius: 12px; font-weight: 800; cursor: pointer; width: 100%; margin-top: 10px; transition: 0.3s; }
+        .btn-main:hover { background: #ff8fa3; color: #fff; }
+
+        /* Area Interaksi Tombol */
+        .choice-container { position: relative; height: 150px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+        #btn-marah { background: #ff4d6d; color: #fff; border: none; border-radius: 15px; cursor: pointer; font-weight: 800; transition: all 0.2s ease; width: 100%; padding: 15px; font-size: 1rem; }
+        #btn-maaf { background: #555; color: #fff; border: none; border-radius: 15px; cursor: pointer; font-weight: 800; transition: all 0.2s ease; width: auto; padding: 10px 20px; font-size: 0.8rem; opacity: 0.7; margin-top: 10px; }
+
+        /* Animasi Puk-Puk */
+        .head-pat { font-size: 6rem; cursor: pointer; margin: 20px 0; display: inline-block; transition: transform 0.1s; user-select: none; }
+        .head-pat:active { transform: scale(1.2) translateY(-10px); }
+        .gif-frame { width: 100%; border-radius: 20px; margin-bottom: 20px; box-shadow: 0 10px 30px rgba(255,143,163,0.2); }
+    </style>
+</head>
+<body>
+    <audio id="lagu" loop><source src="https://files.catbox.moe/k3n8sq.mp3" type="audio/mpeg"></audio>
+    
+    <div class="container">
+        <div id="s0" class="step active">
+            <h1 style="color: white;">LOCKED 🔒</h1>
+            <p>eitss, masukin dulu password-nya biar kebuka..</p>
+            <input type="text" id="pinCode" class="pin-input" placeholder="Tanggal first date" inputmode="numeric">
+            <button class="btn-main" onclick="checkPin()">YEAY KEBUKA ❤️</button>
+        </div>
+
+        <div id="s1" class="step">
+            <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHJ6Y2h6ZHp6ZHp6ZHp6ZHp6ZHp6ZHp6ZHp6ZHp6ZHp6ZHp6ZHp6JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1n/OPU6wUKARA3NTBCKNX/giphy.gif" class="gif-frame">
+            <h1>hai sayang aku.. 🥺</h1>
+            <p>haki kamu masih marah ya? Maafin aku yaa sayang. kabarin aku kalau sudah siap ngobrol lagi ya, aku tungguin kok..</p>
+            <button class="btn-main" onclick="next(2)">LANJUT DULU..</button>
+        </div>
+
+        <div id="s2" class="step">
+            <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHJ6Y2h6ZHp6ZHp6ZHp6ZHp6ZHp6ZHp6ZHp6ZHp6ZHp6ZHp6ZHp6JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1n/MDJ9IbxxvDUQM/giphy.gif" class="gif-frame">
+            <p>jujur sayang, sekarang perasaannya gimana? Pilih ya sayang!</p>
+            <div class="choice-container">
+                <button id="btn-marah" onclick="kecilinMarah()">Masih Marah! :(</button>
+                <button id="btn-maaf" onclick="next(4)">Sudah Dimaafin ❤️</button>
+            </div>
+        </div>
+
+        <div id="s3" class="step">
+            <h1>em, gabole mara mara terus.. 🥺</h1>
+            <p>Aku beneran minta maaf ya. aku salah sayang:( sini aku puk-puk dulu biar hatinya adem. Tap baby haki nya!</p>
+            <div class="head-pat" onclick="pat()">👋👶</div>
+            <p id="pat-text" style="font-size: 0.9rem; color: #ff8fa3; font-weight: bold;">Tap 3x buat dapet maaf aku..</p>
+        </div>
+
+        <div id="s4" class="step">
+            <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHJ6Y2h6ZHp6ZHp6ZHp6ZHp6ZHp6ZHp6ZHp6ZHp6ZHp6ZHp6ZHp6JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1n/vFKqnCdLPNOKc/giphy.gif" class="gif-frame">
+            <h1>YAY BAIKAN! ❤️</h1>
+            <p>makasih ya haki sayang sudah dimaafin. Habis ini kita ngobrol lagi ya. I Love You More, Haki! ✨</p>
+            <button class="btn-main" onclick="confetti({particleCount:200})">LUV U! ❤️</button>
+        </div>
+    </div>
+
+    <script>
+        const MY_PIN = "170121"; 
+        let pats = 0;
+        let scaleMarah = 1.0;
+        let scaleMaaf = 1.0;
+
+        function checkPin() {
+            const input = document.getElementById('pinCode').value.trim();
+            if(input === MY_PIN) {
+                document.getElementById('lagu').play();
+                next(1);
+                confetti({ particleCount: 100, spread: 70 });
+            } else {
+                alert("PIN Salah! Coba tanggal jadian kita (170121)");
+            }
+        }
+
+        function kecilinMarah() {
+            scaleMarah -= 0.2;
+            scaleMaaf += 0.3;
+            
+            const btnMarah = document.getElementById('btn-marah');
+            const btnMaaf = document.getElementById('btn-maaf');
+            
+            btnMarah.style.transform = `scale(${scaleMarah})`;
+            btnMaaf.style.transform = `scale(${scaleMaaf})`;
+            btnMaaf.style.background = "#ff8fa3";
+            btnMaaf.style.opacity = "1";
+
+            // Jika tombol marah sudah terlalu kecil, paksa ke halaman puk-puk
+            if (scaleMarah <= 0.4) {
+                next(3);
+            }
+        }
+
+        function next(n) {
+            document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+            document.getElementById('s' + n).classList.add('active');
+            if(n === 4) confetti({ particleCount: 200, spread: 90, origin: { y: 0.6 } });
+        }
+
+        function pat() {
+            pats++;
+            // Animasi getar saat di-tap
+            const patEl = document.querySelector('.head-pat');
+            patEl.style.transform = 'scale(1.2)';
+            setTimeout(() => patEl.style.transform = 'scale(1)', 100);
+
+            if(pats >= 3) {
+                confetti({ particleCount: 150, spread: 70 });
+                next(4);
+            } else {
+                document.getElementById('pat-text').innerText = "Lagi dong.. " + (3-pats) + "x lagi!";
+            }
+        }
+    </script>
+</body>
+</html>
